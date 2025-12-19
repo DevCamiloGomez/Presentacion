@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Plataforma de Streaming – Resumen (Index)</title>
+  <style>
+:root{
+  --bg:#0b1220; --card:#111b2e; --card2:#0f1a31;
+  --text:#e9efff; --muted:#9fb0d0; --accent:#7aa7ff; --accent2:#53f3c6;
+  --border:rgba(255,255,255,.10);
+  --shadow:0 18px 42px rgba(0,0,0,.45); --radius:20px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  color:var(--text);
+  background:
+    radial-gradient(1100px 520px at 15% -10%, rgba(122,167,255,.22), transparent 60%),
+    radial-gradient(900px 460px at 92% 10%, rgba(83,243,198,.12), transparent 58%),
+    var(--bg);
+  line-height:1.6;
+}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+header{
+  position:sticky; top:0; z-index:10;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(to bottom, rgba(11,18,32,.95), rgba(11,18,32,.72));
+  border-bottom:1px solid var(--border);
+}
+.top{
+  display:flex; gap:18px; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; padding:16px 0;
+}
+.brand{display:flex;flex-direction:column;gap:4px}
+.brand .title{margin:0;font-size:18px;letter-spacing:.2px}
+.brand .sub{color:var(--muted);font-size:13px}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav a{
+  text-decoration:none;color:var(--muted);
+  padding:8px 12px;border:1px solid var(--border);
+  border-radius:999px;font-size:12px;
+}
+nav a:hover{color:var(--text);border-color:rgba(122,167,255,.35)}
+nav a.active{color:var(--text);border-color:rgba(83,243,198,.45);background:rgba(83,243,198,.08)}
+section{margin-top:38px}
+.grid{display:grid;gap:26px}
+.grid.two{grid-template-columns:1.15fr .85fr}
+@media(max-width:920px){.grid.two{grid-template-columns:1fr}}
+.card{
+  background:linear-gradient(180deg, rgba(17,27,46,.95), rgba(17,27,46,.75));
+  border:1px solid var(--border); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:26px;
+}
+.card.soft{background:linear-gradient(180deg, rgba(15,26,49,.95), rgba(15,26,49,.75))}
+h2{margin:0 0 14px;font-size:17px}
+h3{margin:16px 0 10px;font-size:14px;color:rgba(233,239,255,.95)}
+p{margin:0 0 14px;color:rgba(233,239,255,.94)}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin:8px 0}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.badge{
+  padding:8px 12px;border-radius:999px;
+  border:1px solid var(--border);
+  background:rgba(122,167,255,.12);
+  font-size:12px;
+}
+.callout,.warning{
+  margin-top:18px;padding:16px 16px;border-radius:16px;
+}
+.callout{border-left:4px solid var(--accent2); background:rgba(83,243,198,.08)}
+.warning{border-left:4px solid #ffcc66; background:rgba(255,204,102,.08)}
+.steps{display:grid;gap:18px;margin-top:16px}
+.step{
+  display:flex;gap:14px;
+  padding:16px;border-radius:16px;
+  border:1px solid var(--border);
+  background:rgba(0,0,0,.12);
+}
+.num{
+  width:34px;height:34px;flex:0 0 34px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  background:rgba(122,167,255,.2);
+  font-weight:800;
+}
+footer{margin-top:46px;color:var(--muted);font-size:12px;padding-bottom:30px}
+/* module-specific helpers */
+.btn{
+  display:inline-flex; gap:8px; align-items:center;
+  padding:10px 12px; border-radius:12px;
+  border:1px solid rgba(122,167,255,.35);
+  background:rgba(122,167,255,.10);
+  color:var(--text); text-decoration:none; font-size:12.5px;
+}
+.btn:hover{border-color:rgba(122,167,255,.55); background:rgba(122,167,255,.14)}
+.tablewrap{border:1px solid var(--border); border-radius:16px; overflow:auto; background:rgba(0,0,0,.10)}
+table{width:100%;border-collapse:collapse;min-width:860px}
+th,td{border-bottom:1px solid var(--border);padding:10px 12px;vertical-align:top;font-size:12.5px}
+th{background:rgba(122,167,255,.10);position:sticky;top:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 10px}
+.input{
+  flex:1 1 260px; padding:10px 12px; border-radius:14px; border:1px solid var(--border);
+  background:rgba(0,0,0,.16); color:var(--text); font-size:12.5px;
+}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--border); background:rgba(0,0,0,.10); color:rgba(233,239,255,.92);
+  padding:8px 10px; border-radius:999px; font-size:12px; cursor:pointer;
+}
+.chip.active{border-color:rgba(83,243,198,.55); background:rgba(83,243,198,.10)}
+.grid2{display:grid;gap:14px;margin-top:14px}
+@media(min-width:920px){.grid2{grid-template-columns:1fr 1fr}}
+.icard{
+  border:1px solid var(--border); border-radius:16px; padding:16px; background:rgba(0,0,0,.12);
+}
+.icard h3{margin:0 0 8px;font-size:14px}
+.icard p{margin:0;color:rgba(233,239,255,.90);font-size:12.8px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:11.5px;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:rgba(122,167,255,.10)}
+.tag.green{background:rgba(83,243,198,.10)}
+.tag.warn{background:rgba(255,204,102,.10)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="title">Plataforma de Streaming – Resumen (Index)</div>
+        <div class="sub">Contenido general para socios • Navegación a módulos desde el menú</div>
+      </div>
+      
+    <nav>
+      <a class="active" href="index.html">Inicio</a>
+      <a class="" href="comparativa.html">Comparativa</a>
+      <a class="" href="innovacion.html">Innovación</a>
+      <a href="presupuesto.html">Presupuesto</a>
+    </nav>
+    
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="intro">
+  <div class="grid two">
+    <div class="card">
+      
+      <h2>Cómo funcionará el proyecto (visión general)</h2>
+      <p>
+        Construiremos una <b>plataforma web profesional de streaming</b> para que un <b>estudio</b> opere con múltiples
+        <b>modelos</b> y gestione de forma centralizada: transmisiones en vivo, shows privados, venta de contenido y pagos.
+      </p>
+      <p>
+        El sistema está pensado para <b>atraer tráfico</b>, <b>convertir usuarios en clientes</b> y <b>retenerlos</b> en el tiempo,
+        combinando acceso público con experiencias premium pagas (privados, contenido exclusivo y suscripciones).
+      </p>
+
+      <div class="badges">
+        <span class="badge">Live</span>
+        <span class="badge">Privados</span>
+        <span class="badge">Fotos pagas</span>
+        <span class="badge">Mensajería</span>
+        <span class="badge">Fan club</span>
+        <span class="badge">Grabaciones</span>
+      </div>
+
+      <div class="steps" style="margin-top:10px">
+        <div class="step">
+          <div class="num">1</div>
+          <div><b>Descubrimiento</b><br/>Categorías, ranking y perfiles para que el usuario encuentre modelos rápido.</div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div><b>Interacción en vivo</b><br/>Chat y tips en tiempo real; se construye relación y hábito de consumo.</div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div><b>Monetización progresiva</b><br/>Tokens/paquetes → privados → contenido pago → suscripciones (fan club).</div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div><b>Biblioteca del usuario</b><br/>Acceso a lo comprado dentro de su cuenta, con control de acceso y trazabilidad.</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <b>Objetivo:</b> lanzar una primera versión sólida (PMV profesional) que sea escalable para crecer en usuarios y modelos
+        sin rehacer el sistema.
+      </div>
+
+    </div>
+
+    <div class="card soft">
+      <h2>Qué verá un socio en esta web</h2>
+      <ul>
+        <li><b>Inicio:</b> explicación del sistema y su funcionamiento.</li>
+        <li><b>Comparativa:</b> cómo compite el mercado y dónde están las brechas.</li>
+        <li><b>Innovación:</b> diferenciadores defendibles para destacar.</li>
+      </ul>
+      <div class="warning">
+        Nota: en web no existe “anti grabación” perfecta. La protección se logra combinando control de acceso,
+        trazabilidad y medidas disuasivas (watermark forense).
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="funcionamiento">
+
+
+<section id="modulos-funcionales">
+  <div class="card">
+    <h2>Cómo funcionará cada módulo del sistema</h2>
+    <p>
+      A continuación se describe, en términos claros y no técnicos, cómo operará cada tipo de contenido y experiencia
+      dentro de la plataforma.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">Live</div>
+        <div>
+          <b>Transmisiones en vivo</b><br/>
+          Los modelos transmiten en tiempo real en salas públicas. Los usuarios pueden observar libremente,
+          interactuar por chat y enviar tips. El live es el principal generador de tráfico y el punto de entrada
+          a la monetización.
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">Priv</div>
+        <div>
+          <b>Shows privados</b><br/>
+          El usuario solicita un show privado. El sistema valida saldo, tarifa y disponibilidad del modelo.
+          Una vez aceptado, el show inicia por tiempo controlado y con reglas definidas por el estudio/modelo.
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">Foto</div>
+        <div>
+          <b>Fotos pagas</b><br/>
+          Las modelos pueden publicar fotos públicas o privadas. Las privadas requieren pago para desbloquearse.
+          Una vez compradas, quedan disponibles en la biblioteca personal del usuario.
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">Msg</div>
+        <div>
+          <b>Mensajería privada</b><br/>
+          Canal directo entre usuario y modelo. Puede ser gratuita o paga según la política del estudio.
+          Se usa para fidelización, promociones y comunicación personalizada.
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">Fan</div>
+        <div>
+          <b>Fan club / Suscripciones</b><br/>
+          Los usuarios pueden suscribirse a un modelo mediante un pago recurrente.
+          Esto habilita acceso a contenido exclusivo y genera ingresos estables para el estudio y la modelo.
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">Vid</div>
+        <div>
+          <b>Grabaciones</b><br/>
+          
+          <b>Grabaciones</b><br/>
+          Las grabaciones se asocian principalmente a <b>shows privados</b>. Si un usuario paga por un show privado
+          (y el show es grabable según las reglas del modelo/estudio), el sistema guarda esa sesión como una grabación
+          ligada a la compra. Luego el usuario puede <b>volver a verla</b> desde su biblioteca, cuando quiera, sin descarga directa.
+          <br/><br/>
+          <span style="color:var(--muted);font-size:12px">
+            Importante: <b>comprar videos o fotos del/la modelo es una funcionalidad aparte</b> (tienda/galería de contenido),
+            independiente de las grabaciones de privados.
+          </span>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>En conjunto:</b> estos módulos permiten combinar tráfico gratuito, conversión progresiva
+      y retención a largo plazo dentro de un mismo ecosistema.
+    </div>
+  </div>
+</section>
+
+  <div class="card">
+    <h2>Cómo debería funcionar (teóricamente)</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <b>Descubrimiento</b><br/>
+          El usuario entra, explora categorías (Hombre, Mujer, Pareja, Trans), ranking de “mejores modelos” y feed de fotos.
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <b>Interacción en vivo</b><br/>
+          Entra a una sala, chatea, deja tips y compra acceso a contenido según reglas.
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <b>Show privado</b><br/>
+          Solicita privado: se valida saldo, tiempo y disponibilidad; luego inicia el show.
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <div>
+          <b>Grabaciones y biblioteca</b><br/>
+          Si compra una grabación o fotos privadas, se habilita el acceso dentro de su biblioteca (sin descarga directa).
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">5</div>
+        <div>
+          <b>Control del estudio</b><br/>
+          El estudio administra modelos, reglas, comisiones y ve reportes para tomar decisiones operativas.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roles">
+  <div class="card">
+    <h2>Flujos por roles</h2>
+    <div class="steps">
+      <div class="step"><div class="num">U</div><div><b>Usuario</b><br/>Explora → entra a sala → compra tokens/paquetes → privado → compra fotos/grabaciones.</div></div>
+      <div class="step"><div class="num">M</div><div><b>Modelo</b><br/>Configura perfil → se conecta → recibe tips/privados → publica contenido → ve ingresos/comisiones.</div></div>
+      <div class="step"><div class="num">E</div><div><b>Estudio</b><br/>Administra modelos → define comisiones → reportes → payouts/conciliación → crecimiento.</div></div>
+      <div class="step"><div class="num">A</div><div><b>Administrador</b><br/>Monitorea sistema → seguridad/antiabuso → soporte/moderación → auditoría → manejo de incidentes.</div></div>
+    </div>
+  </div>
+</section>
+
+
+
+<footer>
+  Documento vivo • Navega por el menú para ver módulos separados.
+</footer>
+</main>
+
+</body>
+</html>

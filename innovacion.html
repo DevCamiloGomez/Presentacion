@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Módulo – Innovación</title>
+  <style>
+:root{
+  --bg:#0b1220; --card:#111b2e; --card2:#0f1a31;
+  --text:#e9efff; --muted:#9fb0d0; --accent:#7aa7ff; --accent2:#53f3c6;
+  --border:rgba(255,255,255,.10);
+  --shadow:0 18px 42px rgba(0,0,0,.45); --radius:20px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  color:var(--text);
+  background:
+    radial-gradient(1100px 520px at 15% -10%, rgba(122,167,255,.22), transparent 60%),
+    radial-gradient(900px 460px at 92% 10%, rgba(83,243,198,.12), transparent 58%),
+    var(--bg);
+  line-height:1.6;
+}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+header{
+  position:sticky; top:0; z-index:10;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(to bottom, rgba(11,18,32,.95), rgba(11,18,32,.72));
+  border-bottom:1px solid var(--border);
+}
+.top{
+  display:flex; gap:18px; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; padding:16px 0;
+}
+.brand{display:flex;flex-direction:column;gap:4px}
+.brand .title{margin:0;font-size:18px;letter-spacing:.2px}
+.brand .sub{color:var(--muted);font-size:13px}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav a{
+  text-decoration:none;color:var(--muted);
+  padding:8px 12px;border:1px solid var(--border);
+  border-radius:999px;font-size:12px;
+}
+nav a:hover{color:var(--text);border-color:rgba(122,167,255,.35)}
+nav a.active{color:var(--text);border-color:rgba(83,243,198,.45);background:rgba(83,243,198,.08)}
+section{margin-top:38px}
+.grid{display:grid;gap:26px}
+.grid.two{grid-template-columns:1.15fr .85fr}
+@media(max-width:920px){.grid.two{grid-template-columns:1fr}}
+.card{
+  background:linear-gradient(180deg, rgba(17,27,46,.95), rgba(17,27,46,.75));
+  border:1px solid var(--border); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:26px;
+}
+.card.soft{background:linear-gradient(180deg, rgba(15,26,49,.95), rgba(15,26,49,.75))}
+h2{margin:0 0 14px;font-size:17px}
+h3{margin:16px 0 10px;font-size:14px;color:rgba(233,239,255,.95)}
+p{margin:0 0 14px;color:rgba(233,239,255,.94)}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin:8px 0}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.badge{
+  padding:8px 12px;border-radius:999px;
+  border:1px solid var(--border);
+  background:rgba(122,167,255,.12);
+  font-size:12px;
+}
+.callout,.warning{
+  margin-top:18px;padding:16px 16px;border-radius:16px;
+}
+.callout{border-left:4px solid var(--accent2); background:rgba(83,243,198,.08)}
+.warning{border-left:4px solid #ffcc66; background:rgba(255,204,102,.08)}
+.steps{display:grid;gap:18px;margin-top:16px}
+.step{
+  display:flex;gap:14px;
+  padding:16px;border-radius:16px;
+  border:1px solid var(--border);
+  background:rgba(0,0,0,.12);
+}
+.num{
+  width:34px;height:34px;flex:0 0 34px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  background:rgba(122,167,255,.2);
+  font-weight:800;
+}
+footer{margin-top:46px;color:var(--muted);font-size:12px;padding-bottom:30px}
+/* module-specific helpers */
+.btn{
+  display:inline-flex; gap:8px; align-items:center;
+  padding:10px 12px; border-radius:12px;
+  border:1px solid rgba(122,167,255,.35);
+  background:rgba(122,167,255,.10);
+  color:var(--text); text-decoration:none; font-size:12.5px;
+}
+.btn:hover{border-color:rgba(122,167,255,.55); background:rgba(122,167,255,.14)}
+.tablewrap{border:1px solid var(--border); border-radius:16px; overflow:auto; background:rgba(0,0,0,.10)}
+table{width:100%;border-collapse:collapse;min-width:860px}
+th,td{border-bottom:1px solid var(--border);padding:10px 12px;vertical-align:top;font-size:12.5px}
+th{background:rgba(122,167,255,.10);position:sticky;top:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 10px}
+.input{
+  flex:1 1 260px; padding:10px 12px; border-radius:14px; border:1px solid var(--border);
+  background:rgba(0,0,0,.16); color:var(--text); font-size:12.5px;
+}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--border); background:rgba(0,0,0,.10); color:rgba(233,239,255,.92);
+  padding:8px 10px; border-radius:999px; font-size:12px; cursor:pointer;
+}
+.chip.active{border-color:rgba(83,243,198,.55); background:rgba(83,243,198,.10)}
+.grid2{display:grid;gap:14px;margin-top:14px}
+@media(min-width:920px){.grid2{grid-template-columns:1fr 1fr}}
+.icard{
+  border:1px solid var(--border); border-radius:16px; padding:16px; background:rgba(0,0,0,.12);
+}
+.icard h3{margin:0 0 8px;font-size:14px}
+.icard p{margin:0;color:rgba(233,239,255,.90);font-size:12.8px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:11.5px;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:rgba(122,167,255,.10)}
+.tag.green{background:rgba(83,243,198,.10)}
+.tag.warn{background:rgba(255,204,102,.10)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="title">Módulo – Innovación</div>
+        <div class="sub">Diferenciadores y propuesta de valor</div>
+      </div>
+      
+    <nav>
+      <a class="" href="index.html">Inicio</a>
+      <a class="" href="comparativa.html">Comparativa</a>
+      <a class="active" href="innovacion.html">Innovación</a>
+      <a href="presupuesto.html">Presupuesto</a>
+    </nav>
+    
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <div class="card">
+    <h2>Innovación y diferenciadores (para lanzar)</h2>
+    <p>Ideas “defendibles” que impactan negocio: retención, conversión y reducción de riesgo.</p>
+
+    <div class="grid2">
+      <div class="icard">
+        <h3>1) Compliance & Seguridad “by design”</h3>
+        <p>Desde el inicio, la plataforma tendrá reglas claras de control y seguridad, reduciendo riesgos legales y operativos a futuro.</p>
+        <div class="tags"><span class="tag warn">Reduce riesgo</span><span class="tag">Escala a mercados</span></div>
+      </div>
+      <div class="icard">
+        <h3>2) Studio-first: transparencia y operación</h3>
+        <p>El estudio tendrá visibilidad total del negocio: ingresos, comisiones y operación diaria, sin depender de reportes externos.</p>
+        <div class="tags"><span class="tag green">Retención</span><span class="tag">Control</span></div>
+      </div>
+      <div class="icard">
+        <h3>3) Descubrimiento más justo</h3>
+        <p>La visibilidad de los modelos no dependerá solo del dinero generado, sino también de calidad, constancia y relación con los usuarios.</p>
+        <div class="tags"><span class="tag green">Crecimiento</span><span class="tag">Diversidad</span></div>
+      </div>
+      <div class="icard">
+        <h3>4) Anti-piratería pragmática</h3>
+        <p>No promete lo imposible, pero sí desincentiva filtraciones y permite identificar de dónde salió el contenido si ocurre un abuso.</p>
+        <div class="tags"><span class="tag warn">Disuasión</span><span class="tag">Trazabilidad</span></div>
+      </div>
+      <div class="icard">
+        <h3>5) CRM de fans</h3>
+        <p>Herramientas para que modelos y estudio fidelicen a sus mejores usuarios y aumenten ingresos sin depender solo de nuevos visitantes.</p>
+        <div class="tags"><span class="tag green">Más ingresos</span><span class="tag">Menos dependencia</span></div>
+      </div>
+      <div class="icard">
+        <h3>6) Biblioteca sostenible a largo plazo</h3>
+        <p>Permite guardar contenido a largo plazo sin que los costos se disparen, manteniendo el negocio sostenible.</p>
+        <div class="tags"><span class="tag">Sostenible</span><span class="tag warn">OPEX</span></div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:18px">
+      <b>Recomendación:</b> definir 2 o 3 diferenciadores principales para el lanzamiento y dejar los demás como evolución natural del proyecto.
+    </div>
+  </div>
+</section>
+
+<footer>
+  Documento vivo • Navega por el menú para ver módulos separados.
+</footer>
+</main>
+
+</body>
+</html>
